@@ -38,10 +38,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
             await expect(page.getByTestId('loading-spinner')).not.toBeVisible();
             await page.getByRole('checkbox', { name: "select all folders and files" }).click();
             //check to see if trash can be used; not all failures have remaining files
-            const trashBttn = page.locator('button:has-text("Trash")');
-            if (await trashBttn.isEnabled()) {
-                await trashBttn.click();
-            }
+            await fileOperations.trashSelectedIfEnabled(page);
         }
     })
 
@@ -73,8 +70,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
 
         //trash the renamed file
         await page.getByLabel('select file testRenameTest.txt').click();
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(renamed_file).toBeUndefined;
+        await fileOperations.trashSelected(page, renamed_file);
     })
 
     test('Copy File', async ({ page, portal, fileOperations }) => {
@@ -90,8 +86,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
 
         //trash the copied file
         await page.getByLabel('select file testCopy.txt').click();
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(copied_file).toBeUndefined;
+        await fileOperations.trashSelected(page, copied_file);
     })
 
     test('Move File', async ({ page, portal, fileOperations }) => {
@@ -131,8 +126,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
         //trash the moved file and folder
         await fileOperations.goToTestDestinationFolder(page, portal);
         await page.getByLabel('select folder moveTestFolder').click();
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(page.getByRole('link', { name: 'moveTestFolder' })).toBeUndefined;
+        await fileOperations.trashSelected(page, page.getByRole('link', { name: 'moveTestFolder' }));
     })
 
     test('Download File', async ({ page, portal, fileOperations }) => {
@@ -156,8 +150,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
         //trash the file
         //do not need to re-select the file
         //it does not unselect when using operation button
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(copied_file).toBeUndefined;
+        await fileOperations.trashSelected(page, copied_file);
     })
 
     test('Link File', async ({ page, portal, fileOperations, tapisTenantBaseUrl }) => {
@@ -215,8 +208,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
         //trash the file
         //do not need to re-select the file
         //it does not unselect when using operation button
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(copied_file).toBeUndefined;
+        await fileOperations.trashSelected(page, copied_file);
     })
 
     test('Trash File', async ({ page, portal, fileOperations }) => {
@@ -238,8 +230,7 @@ test.describe('Data Files My Data Work Operations tests', () => {
 
         //trash the file
         await page.getByLabel('select file testTrash.txt').click();
-        await page.getByRole('button', { name: 'Trash' }).click();
-        expect(copied_file).toBeUndefined;
+        await fileOperations.trashSelected(page, copied_file);
     })
 
     test('View Path', async ({ page }) => {
