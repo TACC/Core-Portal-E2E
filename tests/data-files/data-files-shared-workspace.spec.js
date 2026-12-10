@@ -38,10 +38,7 @@ test.describe('Shared Workspaces tests', () => {
             await expect(page.getByTestId('loading-spinner')).not.toBeVisible();
             await page.getByRole('checkbox', { name: "select all folders and files" }).click();
             //check to see if trash can be used; not all failures have remaining files
-            const trashBttn = page.locator('button:has-text("Trash")');
-            if (await trashBttn.isEnabled()) {
-                await trashBttn.click();
-            }
+            await fileOperations.trashSelectedIfEnabled(page);
         }
     })
 

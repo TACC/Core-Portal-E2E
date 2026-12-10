@@ -40,10 +40,7 @@ test.describe('Shared Workspaces tests', () => {
             await page.getByRole('checkbox', { name: 'destination' }).click();
             await page.getByRole('checkbox', { name: '.Trash' }).click();
             //check to see if trash can be used; not all failures have remaining files
-            const trashBttn = page.locator('button:has-text("Trash")');
-            if (await trashBttn.isEnabled()) {
-                await trashBttn.click();
-            }
+            await fileOperations.trashSelectedIfEnabled(page);
         }
     })
 
@@ -62,8 +59,7 @@ test.describe('Shared Workspaces tests', () => {
 
             //trash the copied file
             await page.getByLabel('select file testCopy.txt').click();
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(copied_file).toBeUndefined;
+            await fileOperations.trashSelected(page, copied_file);
         })
 
     test('Rename File', async ({ page, portal, fileOperations }) => {
@@ -110,8 +106,7 @@ test.describe('Shared Workspaces tests', () => {
 
             //trash the renamed file
             await page.getByLabel('select file testRenameTest.txt').click();
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(renamed_file).toBeUndefined;
+            await fileOperations.trashSelected(page, renamed_file);
         })
 
         test('Move File', async ({ page, portal, fileOperations }) => {
@@ -152,8 +147,7 @@ test.describe('Shared Workspaces tests', () => {
 
             //trash the moved file
             await page.getByLabel('testMove.txt').click();
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(moved_file).toBeUndefined;
+            await fileOperations.trashSelected(page, moved_file);
         })
 
         test('Download File', async ({ page, portal, fileOperations }) => {
@@ -186,8 +180,7 @@ test.describe('Shared Workspaces tests', () => {
             //trash the file
             //do not need to re-select the file
             //it does not unselect when using operation button
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(copied_file).toBeUndefined;
+            await fileOperations.trashSelected(page, copied_file);
         })
 
         test('Link File', async ({ page, portal, fileOperations }) => {
@@ -244,8 +237,7 @@ test.describe('Shared Workspaces tests', () => {
             //trash the file
             //do not need to re-select the file
             //it does not unselect when using operation button
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(copied_file).toBeUndefined;
+            await fileOperations.trashSelected(page, copied_file);
         })
 
         test('Trash File', async ({ page, portal, fileOperations }) => {
@@ -276,8 +268,7 @@ test.describe('Shared Workspaces tests', () => {
 
             //trash the file
             await page.getByLabel('select file testTrash.txt').click();
-            await page.getByRole('button', { name: 'Trash' }).click();
-            expect(copied_file).toBeUndefined;
+            await fileOperations.trashSelected(page, copied_file);
         })
 
         test('View Path', async ({ page }) => {
@@ -293,7 +284,7 @@ test.describe('Shared Workspaces tests', () => {
             expect(path).toContainText("/corral-repl/tacc/aci/CEP/projects/CEP-1720/00-test_data-do_not_delete/testCopy.txt");
         })
 
-        test('Copy from one system to another', async ({ page }) => {
+        test('Copy from one system to another', async ({ page, fileOperations }) => {
             await page.getByRole('link', { name: 'My Data (Work)' }).click();
             await page.getByRole('link', { name: 'e2e-test-files' }).click();
             await page.getByRole('link', { name: '-test_data-do_not_delete' }).click();
@@ -309,9 +300,6 @@ test.describe('Shared Workspaces tests', () => {
 
             await page.getByRole('checkbox', { name: 'testCopy.txt' }).click();
             //check to see if trash can be used; not all failures have remaining files
-            const trashBttn = page.locator('button:has-text("Trash")');
-            if (await trashBttn.isEnabled()) {
-                await trashBttn.click();
-            }
+            await fileOperations.trashSelectedIfEnabled(page);
             });
 })

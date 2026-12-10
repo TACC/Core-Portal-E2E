@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import type { Page, Locator } from '@playwright/test';
 
 //portals for which we have to scroll down to get to their folders
@@ -49,8 +50,23 @@ export class FileOperations {
       }
     }
     if (trash) {
-      await page.locator('button:has-text("Trash")').click();
-      await page.waitForTimeout(3000);
+      await this.trashSelected(page, ...resourceNameArr.map(name => page.getByRole('checkbox', { name, exact: true })));
+    }
+  }
+
+  async trashSelected(page: Page, ...trashedFiles: Locator[]) {
+    await page.getByRole('button', { name: 'Trash' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Move to Trash' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    for (const locator of trashedFiles) {
+      await expect(locator).toBeHidden({ timeout: 30000 });
+    }
+  }
+
+  async trashSelectedIfEnabled(page: Page) {
+    if (await page.locator('button:has-text("Trash")').isEnabled()) {
+      await this.trashSelected(page);
     }
   }
 
