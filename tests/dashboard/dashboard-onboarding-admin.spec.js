@@ -61,7 +61,7 @@ test.describe('Onboarding Admin page tests', () => {
     const rows = await table.locator('tbody').locator('tr').all()
 
     expect(rows.length).toEqual(portalUserAccountSteps.length);
-    await expect(page.getByRole('cell', { name: 'WMA Test User' })).toBeVisible();
+    await expect(page.getByRole('cell', { name: /wma test user/i })).toBeVisible();
 
     await page.getByPlaceholder('Search for users').fill('');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
